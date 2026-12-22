@@ -284,7 +284,7 @@ KNOBELSPIELE = ['rechen-rakete', 'uhr-lesen', 'kiosk', 'wort-raten', 'der-die-da
                 'zahlenmauer', 'kloetzli-turm', 'kisten-packen', 'laternen', 'schiebe-bild', 'geheimcode', 'irrgarten',
                 'waage', 'spiegelbild', 'zahlen-pfad',
                 'brueche', 'muster-reihe', 'lichtstrahl',
-                # Englisch (eigener Ordner englisch/index.html): Kleiderschrank kommt aus knobelspiele/, Owl Town aus englisch/owl-town.html
+                # Englisch (eigener Ordner englisch/index.html): Kleiderschrank kommt aus knobelspiele/, City Riders aus englisch/owl-town.html
                 'kleiderschrank', 'owl-town']
 # Zurück führt in die Knobelkiste (knobelkiste/index.html), zum Fach des Spiels
 FACH = {'rechen-rakete': 'mathematik', 'uhr-lesen': 'mathematik', 'kiosk': 'mathematik', 'wort-raten': 'deutsch', 'der-die-das': 'deutsch',
