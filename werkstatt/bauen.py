@@ -303,13 +303,16 @@ for name in KNOBELSPIELE:
     # Startseite des Spiels: oben links der Knopf zurück zur Knobelkiste
     k.rep("""'<div class="top"><span style="flex:1"></span>' + sndBtn() + '</div><div class="kopf">""",
           """'<div class="top">""" + ZURUECK_SPIEL.replace("'", "\\'") + """<span style="flex:1"></span>' + sndBtn() + '</div><div class="kopf">""")
-    if name in ('kleiderschrank', 'owl-town'):
-        # Kleiderschrank und Owl Town haben eine eigene Startseite (Stufen-Pfad «pf-top»): dort auch der Zurück-Knopf
+    if name == 'kleiderschrank':
+        # Der Kleiderschrank hat eine eigene Startseite (Stufen-Pfad «pf-top»): dort auch der Zurück-Knopf
         k.rep("""'<div class="top pf-top"><span style="flex:1"></span>' + sndBtn() + '</div><div class="kopf">""",
               """'<div class="top pf-top">""" + ZURUECK_SPIEL.replace("'", "\\'") + """<span style="flex:1"></span>' + sndBtn() + '</div><div class="kopf">""")
         k.rep('.pf-top .pill{pointer-events:auto}', '.pf-top .pill,.pf-top .lk-back{pointer-events:auto}')
     k.rep('</style>', ZURUECK_CSS + '</style>\n<link rel="icon" type="image/png" href="../eulenkiste-icon.png">\n<meta name="referrer" content="no-referrer">')
     if name == 'owl-town':
+        # Start und Auswahl in der 3D-Stadt («w-top»: Laden, Figurenwahl, Stadt von oben): überall der Zurück-Knopf, Schriftzug daneben
+        k.rep("""<div class="top w-top"><span style="flex:1"></span>""", """<div class="top w-top">""" + ZURUECK_SPIEL.replace("'", "\\'") + """<span style="flex:1"></span>""", 3)
+        k.rep('.im-portal .w-titel{left:96px}', '.w-titel{left:118px}'); k.rep('.im-portal .w-titel{left:14px;top:74px}', '.w-titel{left:14px;top:74px}')
         # Die 3D-Bibliothek (three.js, MIT-Lizenz) liegt lokal in bibliothek/three/ statt auf einem fremden Server
         k.rep('"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"', '"three":"../bibliothek/three/build/three.module.min.js"')
     k.schreibe('spiele/' + name + '.html')
