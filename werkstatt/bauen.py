@@ -312,6 +312,5 @@ for name in KNOBELSPIELE:
     if name == 'owl-town':
         # Die 3D-Bibliothek (three.js, MIT-Lizenz) liegt lokal in bibliothek/three/ statt auf einem fremden Server
         k.rep('"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"', '"three":"../bibliothek/three/build/three.module.min.js"')
-        k.rep('"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"', '"three/addons/":"../bibliothek/three/examples/jsm/"')
     k.schreibe('spiele/' + name + '.html')
 
